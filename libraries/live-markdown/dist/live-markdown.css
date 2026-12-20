@@ -75,10 +75,20 @@
 .cm-lp-bullet { display: inline-block; width: 1.05em; color: var(--lm-muted); text-indent: 0; }
 /* The spaces before a nested item are widened and the wrapped lines follow them, so the indent is the same with
    and without the cursor. --lm-lead is their number. */
-.lm--live .cm-lp-li { --lm-step: calc(var(--lm-lead, 0) * 0.68em); padding-left: calc(1.3em + var(--lm-step)); text-indent: calc(-1.25em - var(--lm-step)); }
+.lm--live .cm-lp-li { --lm-hang: 1.25em; --lm-step: calc(var(--lm-lead, 0) * 0.68em); padding-left: calc(var(--lm-hang) + 0.05em + var(--lm-step)); text-indent: calc(0em - var(--lm-hang) - var(--lm-step)); }
+/* A task: its box is wider than a bullet, and a done one steps back. */
+.lm--live .cm-lp-li:has(> .cm-lp-check) { --lm-hang: 1.65em; }
+.lm--live .cm-lp-li:has(> .cm-lp-check:checked) { color: var(--lm-muted); }
 .cm-lp-lead { word-spacing: 0.4em; }
 .cm-lp-alert { font-weight: 650; color: var(--lm-co); }
-.cm-lp-check { margin: 0 0.45em 0 0; width: 0.95em; height: 0.95em; vertical-align: -0.1em; accent-color: var(--lm-accent); cursor: pointer; }
+/* The box is drawn here: the browser's own does not grow with the text and looks different on every system. */
+.cm-lp-check { appearance: none; box-sizing: border-box; position: relative; display: inline-block; width: 1.1em; height: 1.1em; margin: 0 0.27em 0 0; vertical-align: -0.19em; font: inherit; line-height: 1; text-indent: 0; border: max(1.5px, 0.085em) solid color-mix(in srgb, var(--lm-text) 42%, var(--lm-surface)); border-radius: 0.3em; background: var(--lm-surface); cursor: pointer; transition: background-color 0.12s, border-color 0.12s; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.cm-lp-check:hover:not(:disabled) { border-color: var(--lm-accent); background: color-mix(in srgb, var(--lm-accent) 10%, var(--lm-surface)); }
+.cm-lp-check:checked, .cm-lp-check:checked:hover:not(:disabled) { border-color: var(--lm-accent); background: var(--lm-accent); }
+.cm-lp-check:checked::before { content: ""; position: absolute; left: 50%; top: 44%; box-sizing: border-box; width: 0.38em; height: 0.66em; translate: -50% -50%; border: solid var(--lm-surface); border-width: 0 0.14em 0.14em 0; transform: rotate(42deg); }
+.cm-lp-check:focus-visible { outline: 2px solid color-mix(in srgb, var(--lm-accent) 45%, transparent); outline-offset: 2px; }
+.cm-lp-check:disabled { cursor: default; }
+@media (forced-colors: active) { .cm-lp-check { appearance: auto; } .cm-lp-check::before { display: none; } }
 .cm-lp-hrw { display: inline-block; width: 100%; vertical-align: middle; border-top: 1px solid var(--lm-line); }
 .cm-lp-img { max-width: 100%; border-radius: var(--lm-radius); vertical-align: top; }
 .cm-lp-tsrc, .cm-lp-pre { font-family: var(--lm-font-mono); font-size: 0.86em; background: var(--lm-wash); }
@@ -171,7 +181,7 @@ span.cm-lp-formula { display: inline-block; border-radius: 4px; }
 .lm--live .cm-lp-bq-first { padding-top: 12px; border-top-right-radius: var(--lm-radius); }
 .lm--live .cm-lp-bq-last { padding-bottom: 12px; border-bottom-right-radius: var(--lm-radius); }
 .lm--live .cm-lp-bq.cm-lp-h { color: var(--lm-co); font-size: 1.05em; }
-.lm--live .cm-lp-bq.cm-lp-li { padding-left: calc(17px + 1.3em + var(--lm-step)); }
+.lm--live .cm-lp-bq.cm-lp-li { padding-left: calc(17px + var(--lm-hang) + 0.05em + var(--lm-step)); }
 .cm-lp-bq--stop, .cm-src-bq--stop { --lm-co: var(--lm-stop); }
 .cm-lp-bq--warn, .cm-src-bq--warn { --lm-co: var(--lm-warn); }
 .cm-lp-bq--ok, .cm-src-bq--ok { --lm-co: var(--lm-ok); }

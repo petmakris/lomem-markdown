@@ -1,6 +1,6 @@
 {
   "name": "@petmakris/live-markdown",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "A Markdown editor that draws the document rendered while you type and never rewrites the file. A click moves no text, and tables are edited cell by cell.",
   "type": "module",
   "main": "dist/index.js",
