@@ -76,7 +76,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node test/run.mjs",
+    "test": "MARKDOWN_EDITOR_TEST=1 node build.mjs && node test/run.mjs",
     "package": "node build.mjs && node stage.mjs vscode own dist/vscode-own && cd dist/vscode-own && vsce package --no-dependencies --allow-missing-repository --out ../../markdown-editor.vsix",
     "store": "node store.mjs",
     "site": "node site/build.mjs"

@@ -93,7 +93,7 @@ addEventListener("message", ({ data: m }) => {
   else if (m.type === "look") showLook(m.look);
   else if (m.type === "readonly") editor.setReadOnly(m.on);
   else if (m.type === "find") findCommands[m.name](editor.editorView);
-  else if (m.type === "test") vscode.postMessage({ type: "tested", id: m.id, value: new Function("editor", `return (${m.code})`)(editor) });
+  else if (TEST_HOOK && m.type === "test") vscode.postMessage({ type: "tested", id: m.id, value: new Function("editor", `return (${m.code})`)(editor) });
 });
 // The cursor can be in the editor, in a table's cell or in a link's address: the keys are this editor's in all three.
 for (const name of ["focusin", "focusout"]) parent.addEventListener(name, (e) => vscode.postMessage({ type: "focus", on: name === "focusin" || parent.contains(e.relatedTarget) }));

@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.lomemstudios.markdown</id>
     <name>Lomem Markdown</name>
-    <vendor url="https://petmakris.github.io/lomem-markdown/">Lo Mem Studio</vendor>
+    <vendor url="https://petmakris.github.io/lomem-markdown/">Petros Makris</vendor>
     <description><![CDATA[
         <p>Lomem Markdown opens Markdown files in an editor that shows the finished document while you type.</p>
         <ul>
