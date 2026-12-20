@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# @markdown-pdf FILE... [-o OUT.pdf] [--open] [--width PIXELS]
+#
+# Writes a PDF of a Markdown file that looks as the Markdown editor in VS Code
+# does: the same fonts, width, tables, formulas and diagrams. The PDF goes beside
+# the file, and replaces an older one of the same name.
+#
+#   -o, --output OUT.pdf   where the PDF goes, for one file
+#       --open             opens the PDF when it is ready
+#   -w, --width PIXELS     width of the text, in place of the editor's own
+#   -                      reads the text from a pipe; needs -o
+#
+# desc: make a PDF of a Markdown file, as the VS Code editor shows it
+# example: @markdown-pdf report.md --open
+# complete: files *.md *.markdown
+set -euo pipefail
+case "${1:-}" in -h|--help) exec @help-page --header "$0" ;; esac
+here="$(cd -P "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec node "$here/src/cli.js" "$@"

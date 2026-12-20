@@ -1,0 +1,40 @@
+<idea-plugin>
+    <id>com.lomemstudios.markdown</id>
+    <name>Lomem Markdown</name>
+    <vendor url="https://petmakris.github.io/lomem-markdown/">Lo Mem Studio</vendor>
+    <description><![CDATA[
+        <p>Lomem Markdown opens Markdown files in an editor that shows the finished document while you type.</p>
+        <ul>
+            <li>Headings, lists, tables, quotes, code, pictures, formulas, Mermaid diagrams, footnotes and parts that fold are drawn in place.</li>
+            <li>Tables are edited cell by cell. Tab goes to the next cell and Enter to the row below.</li>
+            <li>A click moves no text, and the file changes only where you type.</li>
+            <li>One button switches to the plain text at the same line. Another saves the document as a PDF, which needs Node.js and Chrome, Edge, Brave or Chromium.</li>
+        </ul>
+        <p>Fonts, text size and width are in Settings, Editor, Lomem Markdown.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.jcef</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileEditorProvider implementation="com.lomemstudios.markdown.MarkdownEditorProvider"/>
+        <applicationConfigurable parentId="editor" id="LomemMarkdown.settings" displayName="Lomem Markdown" instance="com.lomemstudios.markdown.LookSettings"/>
+        <notificationGroup id="Lomem Markdown" displayType="BALLOON"/>
+        <!-- probe -->
+    </extensions>
+
+    <actions>
+        <action id="LomemMarkdown.Toggle" class="com.lomemstudios.markdown.ToggleAction" text="Switch Between Lomem Markdown and Text" description="Show this Markdown file drawn, or as plain text" icon="AllIcons.Actions.ToggleVisibility">
+            <!-- On the Mac keymaps directly: in $default, control would become Cmd. -->
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="shift meta 2"/>
+            <keyboard-shortcut keymap="Mac OS X" first-keystroke="shift meta 2"/>
+        </action>
+        <action id="LomemMarkdown.Beside" class="com.lomemstudios.markdown.BesideAction" text="Open the Other Markdown View to the Side" icon="AllIcons.Actions.SplitVertically">
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="shift meta 9"/>
+            <keyboard-shortcut keymap="Mac OS X" first-keystroke="shift meta 9"/>
+        </action>
+        <action id="LomemMarkdown.Pdf" class="com.lomemstudios.markdown.PdfAction" text="Save Markdown as PDF" icon="AllIcons.ToolbarDecorator.Export">
+            <add-to-group group-id="FileExportGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

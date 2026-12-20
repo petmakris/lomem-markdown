@@ -1,0 +1,45 @@
+html { scroll-padding: 40px; }
+body { margin: 0; padding: 0; background: var(--vscode-editor-background); color: var(--vscode-editor-foreground); font: var(--page-size)/1.6 var(--page-font); }
+#editor { max-width: var(--page-width); margin: 0 auto; padding: 36px 40px 40vh; }
+#editor.lm--source { max-width: none; padding: 0 0 40vh; }
+#editor.lm { --lm-font-mono: var(--page-mono); --lm-surface: var(--vscode-editor-background); }
+/* The handle stands beside the text, over the empty margin, and its bar stays in the middle of the window. */
+#width-handle { position: fixed; top: 0; bottom: 0; left: min(50% + var(--page-width) / 2 + 14px, 100% - 26px); width: 16px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; }
+#width-handle span { width: 5px; height: 56px; border-radius: 3px; background: var(--vscode-editor-foreground); opacity: 0.16; transition: opacity 0.15s, background 0.15s; }
+#width-handle:hover span, .is-resizing #width-handle span { opacity: 1; background: var(--vscode-focusBorder); }
+.is-resizing { cursor: ew-resize; user-select: none; }
+.lm--source ~ #width-handle { display: none; }
+#width-label { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 6px 12px; border-radius: 6px; background: var(--vscode-editor-foreground); color: var(--vscode-editor-background); font: 13px/1.4 var(--vscode-font-family); font-variant-numeric: tabular-nums; pointer-events: none; }
+
+/* The search box floats over the empty corner and takes no room, so the text does not move when it opens. */
+.lm .cm-panels, .lm .cm-panels-top { position: static; height: 0; border: 0; background: none; }
+.find { position: fixed; top: 10px; right: 18px; z-index: 20; display: flex; gap: 2px; width: min(420px, calc(100vw - 36px)); box-sizing: border-box; padding: 6px; border: 1px solid var(--vscode-editorWidget-border, var(--lm-line)); border-radius: 10px; background: var(--vscode-editorWidget-background); color: var(--vscode-editorWidget-foreground); font: 13px/1.4 var(--vscode-font-family); box-shadow: 0 6px 24px rgb(0 0 0 / .16); animation: find-in 0.12s ease-out; }
+@keyframes find-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .find { animation: none; } }
+.find [hidden] { display: none; }
+.find-rows { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.find-row { display: flex; align-items: center; gap: 2px; }
+.find-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; height: 30px; box-sizing: border-box; margin-right: 4px; padding: 0 3px 0 9px; border: 1px solid var(--vscode-input-border, var(--lm-line)); border-radius: 6px; background: var(--vscode-input-background); }
+.find-field:focus-within { border-color: var(--vscode-focusBorder); box-shadow: 0 0 0 1px var(--vscode-focusBorder); }
+.find-none .find-row:first-child .find-field { border-color: var(--vscode-inputValidation-errorBorder, var(--lm-stop)); box-shadow: none; }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--vscode-input-foreground); font: inherit; }
+.find input::placeholder { color: var(--vscode-input-placeholderForeground); }
+.find output { flex: none; padding: 0 6px; color: var(--vscode-descriptionForeground); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.find-none output { color: var(--vscode-errorForeground, var(--lm-stop)); }
+.find button { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.find button:hover:enabled { background: var(--vscode-toolbar-hoverBackground); }
+.find button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+.find button:disabled { opacity: 0.35; cursor: default; }
+.find svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.find .find-fold { width: 20px; height: auto; align-self: stretch; }
+.find-fold svg { transition: transform 0.12s; }
+.find-fold[aria-expanded="true"] svg { transform: rotate(90deg); }
+.find .find-option { width: 24px; height: 22px; font-size: 12px; opacity: 0.75; }
+.find .find-wholeWord { text-decoration: underline; text-underline-offset: 2px; }
+.find .find-option[aria-pressed="true"] { opacity: 1; background: var(--vscode-inputOption-activeBackground); color: var(--vscode-inputOption-activeForeground); box-shadow: inset 0 0 0 1px var(--vscode-inputOption-activeBorder, transparent); }
+.lm { --found: color-mix(in srgb, #f5b400 32%, transparent); --found-now: #ffb833; }
+.lm .cm-editor .cm-searchMatch, .find-link { background: var(--found); border-radius: 3px; }
+.lm .cm-editor .cm-searchMatch-selected, .lm .cm-editor .cm-searchMatch-selected *, .find-link-now, .find-link-now * { background: var(--found-now); color: #16181d; }
+.find-link .cm-searchMatch { background: none !important; }
+::highlight(found) { background: color-mix(in srgb, #f5b400 32%, transparent); }
+::highlight(found-now) { background: #ffb833; color: #16181d; }

@@ -1,0 +1,58 @@
+/* The page of the editor takes its colours from VS Code. Here they are the editor's own variables: body carries the
+   light values (.lm-light) or the dark ones (.lm-dark, set by page.js), and these names point at them. */
+html { color-scheme: light dark; }
+body {
+  --vscode-editor-background: var(--lm-surface);
+  --vscode-editor-foreground: var(--lm-body);
+  --vscode-focusBorder: var(--lm-accent);
+  --vscode-font-family: system-ui, sans-serif;
+  --vscode-descriptionForeground: var(--lm-muted);
+  --vscode-errorForeground: var(--lm-stop);
+  --vscode-editorWidget-background: var(--lm-surface);
+  --vscode-editorWidget-border: var(--lm-line);
+  --vscode-editorWidget-foreground: var(--lm-body);
+  --vscode-input-background: var(--lm-wash);
+  --vscode-input-border: var(--lm-line);
+  --vscode-input-foreground: var(--lm-text);
+  --vscode-input-placeholderForeground: var(--lm-faint);
+  --vscode-inputValidation-errorBorder: var(--lm-stop);
+  --vscode-inputOption-activeBackground: color-mix(in srgb, var(--lm-accent) 25%, transparent);
+  --vscode-inputOption-activeBorder: var(--lm-accent);
+  --vscode-inputOption-activeForeground: var(--lm-text);
+  --vscode-toolbar-hoverBackground: var(--lm-wash);
+}
+
+/* One quiet strip at the top for a change on disk, and one small note at the bottom corner. */
+.strip, .note, .setup { font: 13px/1.5 var(--vscode-font-family); color: var(--lm-body); }
+.strip { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 8px 16px; background: var(--lm-wash); border-bottom: 1px solid var(--lm-warn); }
+.strip button, .note button, .setup button { padding: 3px 10px; border: 1px solid var(--lm-line); border-radius: 6px; background: var(--lm-surface); color: inherit; font: inherit; cursor: pointer; }
+.strip button:hover, .note button:hover, .setup button:hover { border-color: var(--lm-accent); }
+.strip button:focus-visible, .note button:focus-visible, .setup button:focus-visible { outline: 2px solid var(--lm-accent); outline-offset: 1px; }
+.note { position: fixed; left: 18px; bottom: 16px; z-index: 30; display: flex; align-items: center; gap: 10px; max-width: min(460px, calc(100vw - 36px)); padding: 7px 8px 7px 12px; border: 1px solid var(--lm-line); border-radius: 10px; background: var(--lm-surface); color: var(--lm-muted); box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
+.note button { border-color: transparent; color: var(--lm-muted); }
+.strip[hidden], .note[hidden] { display: none; }
+
+.mark { position: fixed; top: 16px; right: 18px; z-index: 20; width: 22px; height: 22px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.45); background: var(--lm-warn); transition: transform .18s ease-out, background-color .18s, opacity .18s; }
+.mark svg { display: block; fill: none; stroke: var(--lm-surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.mark[data-state="unsaved"] { opacity: 1; }
+.mark[data-state="saved"] { opacity: 1; transform: none; background: var(--lm-ok); animation: mark-fade .4s 1.6s forwards; }
+.mark[data-state="saved"] svg { opacity: 1; }
+@keyframes mark-fade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+
+/* The button for light and dark, quiet until the pointer is near. */
+.turn { position: fixed; top: 10px; left: 12px; z-index: 20; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--lm-muted); opacity: .45; cursor: pointer; transition: opacity .15s; }
+.turn:hover, .turn:focus-visible { opacity: 1; background: var(--lm-wash); }
+.turn:focus-visible { outline: 2px solid var(--lm-accent); }
+.turn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.turn path { fill: currentColor; stroke: none; }
+
+.pencil { left: 50px; }
+.turn[hidden] { display: none; }
+.setup img { display: block; margin-bottom: 14px; }
+.setup { max-width: 560px; margin: 12vh auto 0; padding: 0 24px; font-size: 15px; }
+.setup h1 { margin: 0 0 20px; font-size: 20px; color: var(--lm-text); }
+.setup p { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+.setup p::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--lm-warn); }
+.setup p.on::before { background: var(--lm-ok); }
+.setup code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; padding: 1px 4px; border-radius: 4px; background: var(--lm-wash); }

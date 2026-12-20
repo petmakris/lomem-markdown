@@ -1,0 +1,48 @@
+{
+  "name": "@petmakris/live-markdown",
+  "version": "0.7.0",
+  "description": "A Markdown editor that draws the document rendered while you type and never rewrites the file. A click moves no text, and tables are edited cell by cell.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "style": "dist/live-markdown.css",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./live-markdown.css": "./dist/live-markdown.css",
+    "./standalone": { "types": "./dist/index.d.ts", "default": "./dist/live-markdown.standalone.js" }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.5.1",
+    "@codemirror/lang-yaml": "^6.1.3",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/state": "^6.7.1",
+    "@codemirror/view": "^6.43.6",
+    "@lezer/common": "^1.2.0",
+    "@lezer/highlight": "^1.2.4",
+    "@lezer/markdown": "^1.4.0"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.28.0",
+    "react": "^19.0.0",
+    "typescript": "~5.9.0"
+  },
+  "license": "MIT",
+  "homepage": "https://petmakris.github.io/live-markdown/",
+  "bugs": { "url": "https://github.com/petmakris/toolhouse-plugins/issues" },
+  "author": "Petros Makris",
+  "keywords": ["markdown", "editor", "live-preview", "codemirror", "wysiwyg", "react"],
+  "jsdelivr": "dist/live-markdown.standalone.js",
+  "unpkg": "dist/live-markdown.standalone.js",
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" }
+}

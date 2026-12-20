@@ -1,0 +1,32 @@
+@page { size: A4; margin: 17mm 18mm 19mm; @bottom-center { content: counter(page) " / " counter(pages); font: 8.5pt Inter, system-ui, sans-serif; color: #8a929e; } }
+html, body { margin: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* As wide as on the screen and then made smaller to fit the paper, so the lines break at the same words. */
+#editor { width: var(--page-width); font: var(--page-size)/1.6 var(--page-font); }
+#editor.still { zoom: var(--zoom); }
+#editor.lm { --lm-font-mono: var(--page-mono); }
+/* A page can break inside blocks, not inside the editor's flex boxes. */
+#editor .cm-editor, #editor .cm-scroller, #editor .cm-content { display: block !important; overflow: visible !important; height: auto !important; min-height: 0 !important; width: auto; }
+h1, h2, h3 { margin: 0; }
+a { color: inherit; }
+a.cm-lp-note { text-decoration: none; color: var(--lm-accent); }
+.cm-lp-h, .cm-lp-h + .cm-lp-gap, .cm-lp-pre-first, .cm-lp-bq-first:not(.cm-lp-bq-last), .cm-lp-alert { break-after: avoid; }
+.cm-lp-pre-last, .cm-lp-bq-last:not(.cm-lp-bq-first) { break-before: avoid; }
+.cm-line, tr { break-inside: avoid; }
+.cm-line { orphans: 2; widows: 2; }
+/* A paragraph longer than this breaks between its lines. */
+.cm-line.long { break-inside: auto; }
+.box { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.box-cm-lp-bq { --lm-co: var(--lm-faint); border-left: 3px solid var(--lm-co); border-radius: 0 var(--lm-radius) var(--lm-radius) 0; background: color-mix(in srgb, var(--lm-co) 8%, transparent); }
+.box-cm-lp-bq.cm-lp-bq--stop { --lm-co: var(--lm-stop); }
+.box-cm-lp-bq.cm-lp-bq--warn { --lm-co: var(--lm-warn); }
+.box-cm-lp-bq.cm-lp-bq--ok { --lm-co: var(--lm-ok); }
+.box-cm-lp-bq.cm-lp-bq--info { --lm-co: var(--lm-info); }
+.box-cm-lp-pre { border-radius: var(--lm-radius); background: var(--lm-wash); }
+#editor .box > * { border-left: 0; border-radius: 0; background: none; }
+.fold-card { border: 1px solid var(--lm-line); border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#editor .fold-card > * { margin-inline: 18px; }
+#editor .fold-card > .cm-lp-fold { margin-inline: 0; break-after: avoid; }
+#editor .fold-card .box > * { margin-inline: 0; }
+img, .cm-lp-block, .cm-lp-diagram { break-inside: avoid; }
+/* The settings at the top of a file are for tools, not for readers. */
+.cm-lp-fm, .cm-lp-fm + .cm-lp-gap { display: none !important; }

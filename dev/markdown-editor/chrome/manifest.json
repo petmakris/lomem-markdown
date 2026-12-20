@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Lomem Markdown",
+  "version": "0.0.0",
+  "description": "Shows Markdown files as a finished document, with tables, formulas and diagrams, and edits the ones on your computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsH6+Joa+TNK9lQY9sW2KtRlHI5mMuT2VrNqmDL4mlSdG8PA1UpcemGeekFeGmjDcy5tYu8d29TLagB96ysxmagCUaVeF1tyTj+s3ivVceXDLnUumv8+ASzgot+WMFiztDKMYRuqlOGh9hrKJx4hbJ2FMp0dRn/LZflYDK/9v0fcjOQH2O1JDdAkdEUT7UBKAygeA+Ui28ZcFXSEUMUZQJmZhkwZYaJ+7R2N+pmEVXc/kydzZcYa8yu5zSN2gK7O13Ju47wxTuqd7iiaKUFkH1qW9sF7DuGTfINTx9if0wr4FnQ4kCiRrb9KDl1wj1qDN1qqGB6zyT0wDwCPm49uHjwIDAQAB",
+  "minimum_chrome_version": "110",
+  "permissions": ["nativeMessaging", "webNavigation", "webRequest"],
+  "host_permissions": ["file:///*", "http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icon/icon-16.png", "32": "icon/icon-32.png", "48": "icon/icon-48.png", "128": "icon/icon-128.png" },
+  "action": { "default_title": "Lomem Markdown" }
+}

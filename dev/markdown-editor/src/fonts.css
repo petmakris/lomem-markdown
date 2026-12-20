@@ -1,0 +1,14 @@
+/* Chrome stores an installed .otf font in a PDF as drawings of its letters (Type 3), which a reader draws heavier or thinner than text.
+   These are the same versions of the same letters in the TrueType form, which it stores as a font. */
+@font-face { font-family: Inter; font-weight: 400; font-style: normal; src: url("inter-ui/web/Inter-Regular.woff2"); }
+@font-face { font-family: Inter; font-weight: 400; font-style: italic; src: url("inter-ui/web/Inter-Italic.woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-style: normal; src: url("inter-ui/web/Inter-Medium.woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-style: italic; src: url("inter-ui/web/Inter-MediumItalic.woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-style: normal; src: url("inter-ui/web/Inter-SemiBold.woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-style: italic; src: url("inter-ui/web/Inter-SemiBoldItalic.woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-style: normal; src: url("inter-ui/web/Inter-Bold.woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-style: italic; src: url("inter-ui/web/Inter-BoldItalic.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 450; font-style: italic; src: url("@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-TextItalic.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; src: url("@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-SemiBold.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: italic; src: url("@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-SemiBoldItalic.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-style: italic; src: url("@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-BoldItalic.woff2"); }

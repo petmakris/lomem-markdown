@@ -1,0 +1,97 @@
+{
+  "name": "markdown-editor",
+  "displayName": "Lomem Markdown",
+  "description": "A Markdown editor that shows the finished document while you type, with tables, formulas, diagrams and PDF. It never rewrites your file.",
+  "version": "1.0.0",
+  "publisher": "petros-makris",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["Other"],
+  "icon": "icon/icon-256.png",
+  "main": "./dist/extension.cjs",
+  "enabledApiProposals": ["customTextEditorNavigation"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "customEditors": [
+      { "viewType": "markdownEditor.live", "displayName": "Lomem Markdown", "selector": [{ "filenamePattern": "*.{md,markdown}" }], "priority": "default" }
+    ],
+    "commands": [
+      { "command": "markdownEditor.toggle", "title": "Switch Between Markdown Editor and Text Editor", "category": "Markdown", "icon": "$(code)" },
+      { "command": "markdownEditor.beside", "title": "Open the Other Editor to the Side", "category": "Markdown", "icon": "$(split-horizontal)" },
+      { "command": "markdownEditor.pdf", "title": "Save as PDF", "category": "Markdown", "icon": "$(file-pdf)" },
+      { "command": "markdownEditor.find", "title": "Find in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.replace", "title": "Replace in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.findNext", "title": "Find Next in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.findPrevious", "title": "Find Previous in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.handled", "title": "Key Handled in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.undo", "title": "Undo in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.redo", "title": "Redo in the Markdown Editor", "category": "Markdown" },
+      { "command": "markdownEditor.save", "title": "Save in the Markdown Editor", "category": "Markdown" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "markdownEditor.handled", "when": "false" },
+        { "command": "markdownEditor.find", "when": "false" },
+        { "command": "markdownEditor.replace", "when": "false" },
+        { "command": "markdownEditor.findNext", "when": "false" },
+        { "command": "markdownEditor.findPrevious", "when": "false" },
+        { "command": "markdownEditor.undo", "when": "false" },
+        { "command": "markdownEditor.redo", "when": "false" },
+        { "command": "markdownEditor.save", "when": "false" },
+        { "command": "markdownEditor.toggle", "when": "resourceLangId == markdown" },
+        { "command": "markdownEditor.beside", "when": "resourceLangId == markdown" },
+        { "command": "markdownEditor.pdf", "when": "resourceLangId == markdown" }
+      ],
+      "editor/title": [
+        { "command": "markdownEditor.toggle", "when": "resourceLangId == markdown && !isInDiffEditor", "group": "navigation@1", "alt": "markdownEditor.beside" },
+        { "command": "markdownEditor.pdf", "when": "resourceLangId == markdown && !isInDiffEditor", "group": "navigation@2" }
+      ]
+    },
+    "keybindings": [
+      { "command": "markdownEditor.undo", "key": "ctrl+z", "mac": "cmd+z", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.redo", "key": "ctrl+y", "mac": "cmd+shift+z", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.save", "key": "ctrl+s", "mac": "cmd+s", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.find", "key": "ctrl+f", "mac": "cmd+f", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.replace", "key": "ctrl+h", "mac": "cmd+alt+f", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.findNext", "key": "f3", "mac": "cmd+g", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.findPrevious", "key": "shift+f3", "mac": "cmd+shift+g", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.toggle", "key": "ctrl+shift+2", "mac": "shift+cmd+2", "when": "resourceLangId == markdown && !terminalFocus && !isInDiffEditor" },
+      { "command": "markdownEditor.beside", "key": "ctrl+shift+9", "mac": "shift+cmd+9", "when": "resourceLangId == markdown && !terminalFocus && !isInDiffEditor" },
+      { "command": "markdownEditor.handled", "key": "ctrl+b", "mac": "cmd+b", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.handled", "key": "ctrl+i", "mac": "cmd+i", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" },
+      { "command": "markdownEditor.handled", "key": "ctrl+/", "mac": "cmd+/", "when": "activeCustomEditorId == 'markdownEditor.live' && markdownEditor.focus" }
+    ],
+    "configuration": {
+      "title": "Lomem Markdown",
+      "properties": {
+        "markdownEditor.width": { "type": "integer", "default": 720, "minimum": 400, "maximum": 2400, "markdownDescription": "Widest the text gets, in pixels, until the handle beside the text is dragged." },
+        "markdownEditor.fontSize": { "type": "integer", "default": 18, "minimum": 8, "maximum": 40, "markdownDescription": "Size of the text, in pixels." }
+      }
+    },
+    "configurationDefaults": {
+      "workbench.diffEditorAssociations": { "*.md": "default", "*.markdown": "default" }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/run.mjs",
+    "package": "node build.mjs && node stage.mjs vscode own dist/vscode-own && cd dist/vscode-own && vsce package --no-dependencies --allow-missing-repository --out ../../markdown-editor.vsix",
+    "store": "node store.mjs",
+    "site": "node site/build.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/search": "^6.5.10",
+    "@ibm/plex-sans": "^2.0.0",
+    "@petmakris/backdrop": "^0.3.1",
+    "@petmakris/live-markdown": "file:../../libraries/live-markdown",
+    "@vscode/vsce": "^4.1.1",
+    "inter-ui": "^4.1.1",
+    "katex": "^0.19.1",
+    "mermaid": "^13.0.0",
+    "playwright-core": "^1.66.1",
+    "esbuild": "^0.28.0"
+  }
+}
