@@ -27,9 +27,15 @@ tasks.patchPluginXml {
 kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_21 } }
 java { targetCompatibility = JavaVersion.VERSION_21 }
 
+// The IDE to build against and run: -Pide=FOLDER, else the IntelliJ IDEA installed on a Mac, else a downloaded IntelliJ IDEA of
+// -PideVersion (2026.1 when not given), as on a Linux computer with a virtual screen.
+val mac = System.getProperty("os.name").startsWith("Mac")
+val ideFolder = providers.gradleProperty("ide").orNull ?: if (mac) "${System.getProperty("user.home")}/Applications/IntelliJ IDEA.app/Contents" else null
+val ideVersion = providers.gradleProperty("ideVersion").getOrElse("2026.1")
+
 dependencies {
     intellijPlatform {
-        local(providers.gradleProperty("ide").orElse("${System.getProperty("user.home")}/Applications/IntelliJ IDEA.app/Contents").get())
+        if (ideFolder != null) local(ideFolder) else create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea, ideVersion)
         bundledPlugin("com.intellij.modules.jcef")
         pluginVerifier()
     }
@@ -41,7 +47,7 @@ intellijPlatform {
     pluginVerification {
         // -Pversions=2026.1,2026.2 checks older IDEs too; each is a download of about 1 GB.
         ides {
-            local(providers.gradleProperty("ide").orElse("${System.getProperty("user.home")}/Applications/IntelliJ IDEA.app/Contents").get())
+            if (ideFolder != null) local(ideFolder) else create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea, ideVersion)
             providers.gradleProperty("versions").orNull?.split(",")?.forEach { create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea, it) }
         }
     }
@@ -63,5 +69,6 @@ tasks.runIde {
     systemProperties(
         "idea.trust.all.projects" to "true", "ide.show.tips.on.startup.default.value" to "false", "idea.initially.ask.config" to "never",
         "jb.consents.confirmation.enabled" to "false", "jb.privacy.policy.text" to "<!--999.999-->", "ide.mac.file.chooser.native" to "false",
+        "ide.experimental.ui.onboarding" to "false", // a modal tour of the new look on a first start, which blocks the test and its exit
     )
 }

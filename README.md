@@ -11,16 +11,17 @@ A Markdown editor for VS Code, IntelliJ and Chrome that shows the finished docum
 
 ## Build
 
-Node.js 20 or newer. The IntelliJ plugin also needs IntelliJ IDEA 2026.1 or newer on the computer.
+Node.js 20 or newer. The IntelliJ plugin is built against IntelliJ IDEA 2026.1, which Gradle downloads; `-Pide=FOLDER` uses an installed one.
 
 ```bash
 cd dev/markdown-editor
 npm install --no-package-lock
-npm test          # starts a separate VS Code
+npm test          # starts two separate VS Codes on a virtual screen (Linux, xvfb-run)
+intellij/test.sh  # starts a separate IntelliJ the same way
 npm run store     # writes the three packages into out/
 ```
 
-It has been tested on macOS. Windows and Linux are not tested yet.
+The tests run on Linux with Xvfb; on a Mac they refuse to open a window unless `MDE_WINDOWS=1`. It is tested on Linux and used on macOS. Windows is not tested yet.
 
 This repository is a copy that each release writes. Issues are welcome; a change is made at the source and arrives here with the next release.
 

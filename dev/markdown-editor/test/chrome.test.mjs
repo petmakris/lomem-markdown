@@ -60,9 +60,10 @@ const typeAtEnd = async (page, words) => {
 const hosts = () => execFileSync("ps", ["-axo", "command="], { encoding: "utf8" }).split("\n").filter((l) => l.includes(join(dir, "with-host-home")) && l.includes("host.cjs")).length;
 const until = async (what, test) => { const end = Date.now() + 5000; while (!(await test())) { assert.ok(Date.now() < end, what); await new Promise((r) => setTimeout(r, 25)); } };
 
-describe("the Chrome extension", { skip: executablePath ? false : "no Playwright Chromium on this computer" }, () => {
+// A Mac without the browser skips these tests; elsewhere they fail, so that a computer that runs all the tests runs these too.
+describe("the Chrome extension", { skip: executablePath || process.platform !== "darwin" ? false : "no Playwright Chromium on this computer" }, () => {
   let chrome;
-  before(async () => { mkdirSync(ws); chrome = await start("with-host", true); });
+  before(async () => { assert.ok(executablePath, "no Chromium here: run `npx playwright install chromium`, or name one in MDE_CHROMIUM"); mkdirSync(ws); chrome = await start("with-host", true); });
   after(async () => { await chrome?.close(); rmSync(dir, { recursive: true, force: true }); });
 
   it("draws a file with the theme of the editor, pictures, formulas and diagrams included", async () => {

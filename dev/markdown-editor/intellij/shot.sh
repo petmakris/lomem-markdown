@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # The picture of the IntelliJ plugin for the stores and the public page: shot.sh OUT.png
+# It runs on Linux, on a virtual screen, and refuses to open its window on a Mac (screen.sh).
 set -euo pipefail
+. "$(dirname "$(readlink -f "$0")")/screen.sh"
 out="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 cd "$(cd -P "$(dirname "$0")" && pwd)"
 dir="$(mktemp -d "${TMPDIR:-/tmp}/mde-ij.XXXXXX")"; trap 'rm -rf "$dir"' EXIT

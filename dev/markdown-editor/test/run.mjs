@@ -1,15 +1,19 @@
 // Runs the node tests, then test/vscode.cjs inside two separate VS Codes with their own data folders: one with the copy for
-// this computer, which may use the trial API for jumping to a line, and one with the copy for the marketplace.
+// this computer, which may use the trial API for jumping to a line, and one with the copy for the marketplace. The VS Codes
+// open on a virtual screen on Linux and not at all on a Mac (screen.mjs).
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { stageVscode } from "../stage.mjs";
+import { noWindowsOnMac, virtualScreen } from "./screen.mjs";
 
+virtualScreen("test/run.mjs");
 const unit = spawnSync(process.execPath, ["--test", "test/text.test.mjs", "test/look.test.mjs", "test/cli.test.mjs", "test/chrome-host.test.mjs", "test/chrome.test.mjs"], { stdio: "inherit" });
 if (unit.status) process.exit(unit.status);
-const app = process.env.VSCODE_APP ?? "/Applications/Visual Studio Code.app/Contents/MacOS/Code";
-if (!existsSync(app)) { console.log("no VS Code here: its test is skipped"); process.exit(0); }
+noWindowsOnMac();
+const app = process.env.VSCODE_APP ?? (process.platform === "darwin" ? "/Applications/Visual Studio Code.app/Contents/MacOS/Code" : "/usr/share/code/code");
+if (!existsSync(app)) { console.log(`no VS Code at ${app}: name it in VSCODE_APP`); process.exit(1); }
 
 async function run(name, which, id) {
   const jumps = which === "own", copy = resolve(`dist/vscode-${which}`);

@@ -6,9 +6,12 @@ import com.intellij.ide.actions.RevealFileAction
 import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
+import com.intellij.openapi.actionSystem.ActionPromoter
 import com.intellij.openapi.actionSystem.ActionUpdateThread
+import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
+import com.intellij.openapi.actionSystem.DataContext
 import com.intellij.openapi.actionSystem.PlatformCoreDataKeys
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.service
@@ -44,6 +47,11 @@ internal abstract class MarkdownAction : DumbAwareAction() {
         if (here is MarkdownEditor) here.flush { run(project, file, here) } else run(project, file, here)
     }
     abstract fun run(project: Project, file: VirtualFile, here: FileEditor?)
+}
+
+/** On Linux and Windows IntelliJ has Ctrl+Shift+2 and 9 for its bookmarks 2 and 9. In a Markdown file they are this plugin's; in every other file the bookmarks keep them. */
+internal class MarkdownPromoter : ActionPromoter {
+    override fun promote(actions: List<AnAction>, context: DataContext): List<AnAction> = if (isMarkdown(context.getData(CommonDataKeys.VIRTUAL_FILE))) actions.filter { it is MarkdownAction } else emptyList()
 }
 
 private fun lineOf(e: FileEditor?) = when (e) { is MarkdownEditor -> e.line; is TextEditor -> e.editor.caretModel.logicalPosition.line; else -> 0 }

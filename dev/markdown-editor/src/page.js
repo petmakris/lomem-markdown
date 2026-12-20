@@ -4,7 +4,7 @@ import { EditorView, keymap } from "@codemirror/view";
 import { findCommands, finder } from "./find.js";
 import { renderFormula } from "./formula.js";
 import { showLook } from "./look.js";
-import { headingLine, pictureAddress } from "./text.js";
+import { headingLine, keepTyped, pictureAddress } from "./text.js";
 import { widthHandle } from "./width.js";
 import "@petmakris/live-markdown/live-markdown.css";
 import "./page.css";
@@ -12,16 +12,18 @@ import "./page.css";
 const vscode = acquireVsCodeApi();
 const parent = document.getElementById("editor");
 let editor, timer = null;
+/** The last text that the host and the page both had. */
+let agreed = "";
 
 // Typing is sent at a pause or at the end of a word, so one undo takes back a word and not a letter.
 const sendNow = () => {
   if (timer === null) return null;
   clearTimeout(timer); timer = null;
-  return editor.getText();
+  return (agreed = editor.getText());
 };
-const edited = (text) => {
+const edited = () => {
   clearTimeout(timer);
-  timer = setTimeout(() => { timer = null; vscode.postMessage({ type: "edit", text: editor.getText() }); }, /\s/.test(lastTyped) ? 0 : 250);
+  timer = setTimeout(() => vscode.postMessage({ type: "edit", text: sendNow() }), /\s/.test(lastTyped) ? 0 : 250);
 };
 let lastTyped = "";
 
@@ -55,6 +57,7 @@ function start(m) {
       }),
     ],
   });
+  agreed = editor.getText();
   if (m.line > 1) editor.scrollToLine(m.line); else editor.focus();
   tellSelection(editor.editorView.state);
   window.editor = editor;
@@ -76,6 +79,13 @@ function reveal(m) {
   });
   if (m.focus) editor.focus();
 }
+// The host's text can arrive in the moment before typed letters were sent, for example after a redo. They are kept and sent.
+function setText(text) {
+  const base = agreed, typed = sendNow(), both = typed === null ? text : keepTyped(base, typed, text);
+  editor.setText(both);
+  agreed = text;
+  if (both !== text) edited();
+}
 function restore({ y, anchor, head }) {
   const v = editor.editorView, n = v.state.doc.length;
   v.dispatch({ selection: { anchor: Math.min(anchor, n), head: Math.min(head, n) } });
@@ -84,7 +94,7 @@ function restore({ y, anchor, head }) {
 
 addEventListener("message", ({ data: m }) => {
   if (m.type === "start") start(m);
-  else if (m.type === "text") { clearTimeout(timer); timer = null; editor.setText(m.text); }
+  else if (m.type === "text") setText(m.text);
   else if (m.type === "flush") vscode.postMessage({ type: "flushed", text: sendNow() });
   else if (m.type === "line") editor.scrollToLine(m.line);
   else if (m.type === "reveal") reveal(m);

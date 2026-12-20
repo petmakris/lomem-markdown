@@ -11,6 +11,8 @@ Opens every `.md` file in the editor of the npm package `@petmakris/live-markdow
 | `Cmd+F` | Find |
 | `Cmd+click` | Open a link |
 
+On Linux and Windows, Ctrl takes the place of Cmd in this table and the ones below.
+
 The text font comes from `markdown.preview.fontFamily`, the code font from `editor.fontFamily`. `markdownEditor.fontSize` is the size of the text, and `markdownEditor.width` is the widest it gets. The handle beside the text changes the width in every open document and keeps it. A double click on it goes back to the setting.
 
 A diff of a Markdown file opens in the normal text diff.
@@ -65,7 +67,7 @@ Formulas (`$x$`, `$$x$$`) are drawn by KaTeX and ` ```mermaid ` blocks by Mermai
 
 The two buttons at the right of the tabs switch and save a PDF. The PDF needs Node.js. Fonts, size and width are in Settings, Editor, Lomem Markdown; an empty field takes the value of the VS Code editor.
 
-`intellij/test.sh` tests it in a separate IntelliJ with real key events. Its window comes to the front for about a minute.
+`intellij/test.sh` tests it in a separate IntelliJ with real key events. Without IntelliJ IDEA in `-Pide=FOLDER` or in the Mac's Applications folder, Gradle downloads IntelliJ IDEA 2026.1, or the version `-PideVersion` names.
 
 ## Chrome
 
@@ -83,5 +85,11 @@ A dot in the top right corner, and before the name in the tab, marks an edit tha
 In the copy of this computer, saving goes through a small Node.js program, the native host. Chrome starts one for each open file, and it ends when the tab closes. It reads and writes only the Markdown file that the tab has open. Without it, files open to read.
 
 `./install.sh` builds the extension into `~/.local/share/markdown-editor/chrome` and registers the host. Two steps are done once in `chrome://extensions`: turn on Developer mode and load that folder with Load unpacked, then turn on Allow access to file URLs in the extension's details. Chrome lists access to all websites for this extension, because a Markdown file can be on any of them; it looks only at the addresses and the answers' headers of the pages a tab opens, and loads only Markdown. After an update, press the extension's reload button.
+
+## Tests
+
+`npm test` runs the tests without a window, then two separate VS Codes, one with each copy of the extension. `intellij/test.sh` runs a separate IntelliJ. Both run on Linux, inside a virtual screen of their own (`xvfb-run`), so no window reaches the screen and nothing can take the focus from the test. On a Mac they refuse to open a window, because it comes to the front of the work there and loses keys to it; the tests without a window still run. `MDE_WINDOWS=1` opens the windows on the screen of the computer anyway. `intellij/shot.sh`, which takes the picture of the plugin for the stores, follows the same rule.
+
+`VSCODE_APP` names the VS Code to run, and `MDE_CHROMIUM` the Chromium. When one is missing on Linux, the test fails and says so.
 
 `test/chrome.test.mjs` runs the extension in the Chromium that Playwright keeps, or in the one `MDE_CHROMIUM` names. Chrome itself refuses to load an extension from the command line.

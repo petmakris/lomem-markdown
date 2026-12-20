@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { headingLine, minimalChange, readLink } from "../src/text.js";
+import { headingLine, keepTyped, minimalChange, readLink } from "../src/text.js";
 
 const apply = (a, c) => (c ? a.slice(0, c.from) + c.insert + a.slice(c.to) : a);
 describe("minimalChange", () => {
@@ -11,6 +11,17 @@ describe("minimalChange", () => {
       for (const p of [c.from, c.to]) assert.ok(!(a[p - 1] === "\r" && a[p] === "\n"), `splits a line end in ${JSON.stringify(a)}`);
     }
     assert.equal(minimalChange("a", "a"), null);
+  });
+});
+describe("keepTyped", () => {
+  it("keeps what both sides changed, and the host's text where they meet", () => {
+    for (const [base, typed, host, want] of [
+      ["quick brown", "quick xbrown", "so quick brown", "so quick xbrown"],
+      ["quick brown", "xquick brown", "quick brown fox", "xquick brown fox"],
+      ["a b c", "a c", "a b c d", "a c d"],
+      ["one", "one!", "one", "one!"], ["one", "one", "two", "two"],
+      ["one", "onex", "oney", "onexy"], ["abc", "aXc", "aYc", "aYc"],
+    ]) assert.equal(keepTyped(base, typed, host), want, JSON.stringify([base, typed, host]));
   });
 });
 describe("links", () => {

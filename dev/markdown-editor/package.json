@@ -2,7 +2,7 @@
   "name": "markdown-editor",
   "displayName": "Lomem Markdown",
   "description": "A Markdown editor that shows the finished document while you type, with tables, formulas, diagrams and PDF. It never rewrites your file.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "petros-makris",
   "private": true,
   "type": "module",

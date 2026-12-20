@@ -60,6 +60,15 @@ exports.run = async () => {
     await e.flush(); await e.doc.save();
     return read(a).startsWith("quick brown fox # Harbour\r\n") || read(a).slice(0, 40);
   });
+  await check("letters typed while the host sends its text are kept", async () => {
+    const was = await inPage(e, "editor.getText()");
+    const both = await inPage(e, `(() => { const was = editor.getText(), v = editor.editorView; v.dispatch({ changes: { from: 2, insert: "TYPED" } });
+      dispatchEvent(new MessageEvent("message", { data: { type: "text", text: was.replace("second", "HOST second") } })); return editor.getText(); })()`);
+    if (both !== was.replace("second", "HOST second").replace(/^../, "$&TYPED")) return both;
+    await until("both in the document", () => e.doc.getText().includes("HOST second") && e.doc.getText().includes("TYPED"));
+    await inPage(e, `(() => { const v = editor.editorView; v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: ${JSON.stringify(was)} } }); return true; })()`);
+    await e.flush(); await e.doc.save(); return true;
+  });
   await check("the switch opens the text editor on the same line, and back", async () => {
     await line(e, 6); await until("line 6", () => e.line === 6);
     await vscode.commands.executeCommand("markdownEditor.toggle");

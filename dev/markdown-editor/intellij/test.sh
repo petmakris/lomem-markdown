@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Starts a separate IntelliJ with its own settings, opens real files in it, presses real keys and checks the bytes
 # (Probe.kt). The IntelliJ that is open is not touched. MDE_KEEP=1 keeps the folder, which has pictures of the window.
+# It runs on Linux, on a virtual screen, and refuses to open its window on a Mac (screen.sh).
 set -euo pipefail
+. "$(dirname "$(readlink -f "$0")")/screen.sh"
 cd "$(cd -P "$(dirname "$0")" && pwd)"
 dir="$(mktemp -d "${TMPDIR:-/tmp}/mde-ij.XXXXXX")"; ws="$dir/ws"; mkdir -p "$ws"
 printf '# Harbour\r\n\r\nThe quick brown fox and the lazy dog at the north gate.\r\n\r\nend\r\n' > "$ws/a.md"

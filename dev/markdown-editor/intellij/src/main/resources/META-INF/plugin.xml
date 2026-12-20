@@ -17,6 +17,7 @@
     <depends>com.intellij.modules.jcef</depends>
 
     <extensions defaultExtensionNs="com.intellij">
+        <actionPromoter implementation="com.lomemstudios.markdown.MarkdownPromoter"/>
         <fileEditorProvider implementation="com.lomemstudios.markdown.MarkdownEditorProvider"/>
         <applicationConfigurable parentId="editor" id="LomemMarkdown.settings" displayName="Lomem Markdown" instance="com.lomemstudios.markdown.LookSettings"/>
         <notificationGroup id="Lomem Markdown" displayType="BALLOON"/>
@@ -25,11 +26,13 @@
 
     <actions>
         <action id="LomemMarkdown.Toggle" class="com.lomemstudios.markdown.ToggleAction" text="Switch Between Lomem Markdown and Text" description="Show this Markdown file drawn, or as plain text" icon="AllIcons.Actions.ToggleVisibility">
-            <!-- On the Mac keymaps directly: in $default, control would become Cmd. -->
+            <!-- The keys of VS Code: Shift+Ctrl on Linux and Windows, Shift+Cmd in the Mac keymaps, which are named so that they hold Cmd. -->
+            <keyboard-shortcut keymap="$default" first-keystroke="shift ctrl 2"/>
             <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="shift meta 2"/>
             <keyboard-shortcut keymap="Mac OS X" first-keystroke="shift meta 2"/>
         </action>
         <action id="LomemMarkdown.Beside" class="com.lomemstudios.markdown.BesideAction" text="Open the Other Markdown View to the Side" icon="AllIcons.Actions.SplitVertically">
+            <keyboard-shortcut keymap="$default" first-keystroke="shift ctrl 9"/>
             <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="shift meta 9"/>
             <keyboard-shortcut keymap="Mac OS X" first-keystroke="shift meta 9"/>
         </action>

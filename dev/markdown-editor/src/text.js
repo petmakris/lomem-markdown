@@ -15,6 +15,15 @@ export function minimalChange(a, b) {
   return { from: s, to: x, insert: b.slice(s, y) };
 }
 
+/** The host's text with what was typed here since `base`, the last text both sides had. Where both changed the same place, the host's text stays. */
+export function keepTyped(base, typed, host) {
+  const mine = minimalChange(base, typed), theirs = minimalChange(base, host);
+  if (!mine || !theirs) return theirs ? host : typed;
+  if (mine.to <= theirs.from) return host.slice(0, mine.from) + mine.insert + host.slice(mine.to);
+  const moved = host.length - base.length;
+  return mine.from >= theirs.to ? host.slice(0, mine.from + moved) + mine.insert + host.slice(mine.to + moved) : host;
+}
+
 /** An address in a document: a web address, a place in the same document, or a file with an optional line. */
 export function readLink(href) {
   if (/^(https?|mailto):/i.test(href)) return { kind: "web", href };
