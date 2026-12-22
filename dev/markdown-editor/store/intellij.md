@@ -1,5 +1,7 @@
 # JetBrains Marketplace: what goes into each field
 
+The plugin is listed at https://plugins.jetbrains.com/plugin/37555-lomem-markdown (1.0.2 approved on 22 December 2026).
+
 **File:** `out/lomem-markdown-intellij-<version>.zip`. Its name, description and icon come from the plugin itself.
 
 | Field | Value |

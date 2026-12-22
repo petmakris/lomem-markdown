@@ -24,7 +24,7 @@ A diff of a Markdown file opens in the normal text diff.
 | Store | Name there | What differs from the copy of `install.sh` |
 |---|---|---|
 | VS Code Marketplace | `lomemstudios.lomem-markdown` | No jump to a line, because it needs a trial API |
-| JetBrains Marketplace | `com.lomemstudios.markdown` | Nothing |
+| [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37555-lomem-markdown) | `com.lomemstudios.markdown` | Nothing |
 | Chrome Web Store | Lomem Markdown | No native host: the pencil asks for the file once, and Chrome itself saves it. Websites are asked for with a button |
 
 The texts and pictures for the stores are in `store/`, and the public page is in `site/`. `npm run site` builds its script, which is committed. `toolhouse release markdown-editor` copies the page to https://petmakris.github.io/lomem-markdown/ and the source to https://github.com/petmakris/lomem-markdown. The files in `out/` are uploaded to the stores by hand.

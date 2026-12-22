@@ -52,6 +52,16 @@ describe('live view', () => {
     const cls = (c) => live('a\n- b\n  - c\n- d\n\n- e', 0, false).filter((x) => x.cls === c).map((x) => x.from);
     assert.deepEqual([cls('cm-lp-li-gap'), cls('cm-lp-li-in')], [[2, 12], [6]]);
   });
+  it('draws an indented code block as code, its lines kept and its indent hidden', () => {
+    const doc = 'a\n\n    x\n    y\n\n    z\n\nb';
+    for (const at of [0, doc.indexOf('y'), doc.length]) {
+      const s = live(doc, at);
+      assert.deepEqual(s.filter((x) => x.cls.startsWith('cm-lp-pre')).map((x) => [x.from, x.cls]),
+        [[3, 'cm-lp-pre cm-lp-pre-first'], [9, 'cm-lp-pre'], [15, 'cm-lp-pre'], [16, 'cm-lp-pre cm-lp-pre-last']]);
+      assert.deepEqual(hidden(s), ['3-7', '9-13', '16-20']);
+      assert.ok(!s.some((x) => x.cls.startsWith('cm-lp-gap') && x.from === 15));
+    }
+  });
   it('draws a blank line as a gap, but in code', () => {
     const gaps = live('# T\n\na\n\n```\nx\n\ny\n```\n>\n', 0, false).filter((x) => x.cls.startsWith('cm-lp-gap')).map((x) => x.cls);
     assert.deepEqual(gaps, ['cm-lp-gap cm-lp-gap-title', 'cm-lp-gap', 'cm-lp-gap', 'cm-lp-gap']);

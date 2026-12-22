@@ -391,6 +391,15 @@ function draw(state: EditorState, focused: boolean, o: MarkdownOptions, typed: r
           atoms.push(hidden.range(from, to));
           return false;
         }
+        case 'CodeBlock': {
+          // An indented block: its four spaces are hidden on every line, so the code starts at the box's edge.
+          const col = n.from - doc.lineAt(n.from).from;
+          eachLine(n.from, n.to, (lf, ln, first, last) => {
+            if (col >= 4 && doc.sliceString(lf + col - 4, lf + col) === '    ') hide(lf + col - 4, lf + col);
+            return lineClass(lf, `cm-lp-pre${ln === first ? ' cm-lp-pre-first' : ''}${ln === last ? ' cm-lp-pre-last' : ''}`) && verbatim.add(ln);
+          });
+          return false;
+        }
         case 'FencedCode': {
           const info = n.node.getChild('CodeInfo'), marks = n.node.getChildren('CodeMark');
           if (o.renderDiagram && info && marks.length > 1 && doc.sliceString(info.from, info.to) === 'mermaid' && doc.lineAt(n.from).from === n.from && !within(n.from, n.to)) {

@@ -95,6 +95,8 @@
 .lm--live .cm-lp-pre { padding: 0 14px; }
 .cm-lp-pre-first { border-radius: var(--lm-radius) var(--lm-radius) 0 0; }
 .cm-lp-pre-last { border-radius: 0 0 var(--lm-radius) var(--lm-radius); }
+.lm--live .cm-lp-pre-first:not(.cm-lp-pre-name) { padding-top: 8px; }
+.lm--live .cm-lp-pre-last:not(:has(.cm-lp-fence)) { padding-bottom: 8px; }
 .lm--live .cm-lp-pre-name { position: relative; font-size: 0.75em; color: transparent; line-height: 1.2; padding-top: 4px; }
 .lm--live .cm-lp-pre-on { color: var(--lm-muted); }
 .lm--live .cm-lp-pre-name:not(.cm-lp-pre-on) * { color: transparent; }
