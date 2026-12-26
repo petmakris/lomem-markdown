@@ -75,7 +75,7 @@ Words between quotation marks (`"…"`, `“…”`, `„…“` or `«…»`) a
 | `onChange(text)` | An edit made in the editor. Text set with `setText` does not call it |
 | `onSave`, `onDone`, `onToggleView` | ⌘S, Escape and ⌘/. A key without a callback is left to the page (⌘/ switches the view) |
 | `references` | Patterns that read as references, each with an optional `href(match)` |
-| `calloutTone(text)` | The tone of a quote: `stop`, `warn`, `ok`, `info` or null. The default reads ⛔ ⚠️ ✅ ℹ️ and GitHub's `[!NOTE]` family |
+| `calloutTone(text)` | The tone of a quote: `stop`, `warn`, `ok`, `info` or null. The default reads ⛔ 🔴 ⚠️ ✅ ℹ️ and GitHub's `[!NOTE]` family |
 | `codeLanguages` | Languages for fenced code, such as `languages` of `@codemirror/language-data` |
 | `renderFormula(tex, block)` | Returns the element that shows a formula, for example from KaTeX |
 | `renderDiagram(code)` | Returns a promise of the element that shows a Mermaid diagram |
