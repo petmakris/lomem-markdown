@@ -1,14 +1,15 @@
 // Writes dist/ from src/: the ES modules with their types (tsc), the stylesheet, and one file with CodeMirror
 // inside for a page that has no bundler.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 const here = fileURLToPath(new URL("./", import.meta.url));
 const pkg = JSON.parse(readFileSync(here + "package.json", "utf8"));
 rmSync(here + "dist", { recursive: true, force: true });
 execFileSync(here + "node_modules/.bin/tsc", ["-p", here], { stdio: "inherit" });
-copyFileSync(here + "src/live-markdown.css", here + "dist/live-markdown.css");
+// The code colours are variables of @petmakris/code-theme's stylesheet. It goes first in the file, so a page needs one link.
+writeFileSync(here + "dist/live-markdown.css", readFileSync(here + "node_modules/@petmakris/code-theme/dist/code.css", "utf8") + "\n" + readFileSync(here + "src/live-markdown.css", "utf8"));
 await build({
   entryPoints: [here + "src/index.ts"], outfile: here + "dist/live-markdown.standalone.js",
   bundle: true, format: "esm", minify: true, target: "es2022", legalComments: "none",

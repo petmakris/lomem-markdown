@@ -21,7 +21,7 @@ a.cm-lp-note { text-decoration: none; color: var(--lm-accent); }
 .box-cm-lp-bq.cm-lp-bq--warn { --lm-co: var(--lm-warn); }
 .box-cm-lp-bq.cm-lp-bq--ok { --lm-co: var(--lm-ok); }
 .box-cm-lp-bq.cm-lp-bq--info { --lm-co: var(--lm-info); }
-.box-cm-lp-pre { border-radius: var(--lm-radius); background: var(--lm-wash); }
+.box-cm-lp-pre { border-radius: var(--lm-radius); background: var(--code-bg); }
 #editor .box > * { border-left: 0; border-radius: 0; background: none; }
 .fold-card { border: 1px solid var(--lm-line); border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 #editor .fold-card > * { margin-inline: 18px; }
